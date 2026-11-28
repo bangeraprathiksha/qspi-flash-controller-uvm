@@ -10,6 +10,7 @@ class qspi_test extends uvm_test;
 
  	function void build_phase(uvm_phase phase);
     	super.build_phase(phase);
+	 uvm_top.set_timeout(100000, 0);
     	env = qspi_env::type_id::create("env", this);
   	endfunction
 

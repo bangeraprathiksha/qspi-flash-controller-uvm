@@ -120,15 +120,12 @@ module QSPI #(
         end
         else begin
             PS <= NS;
-		 $display("SLCK= %0d TIME=%0t | START=%b | PS=%0d | NS=%0d | SRESETn=%b",SCLK,$time, START, PS, NS, SRESETn);
         end
     end
     
     always @(*) begin
         case(PS)
             ST_IDLE : begin
-		$display("reached st_idle");
-		$display("check start = %0d",START);
                 NS = START ? ST_CS_ASSERT : ST_IDLE;
             end
             ST_CS_ASSERT : begin
@@ -202,7 +199,7 @@ module QSPI #(
                 end
             end
             ST_CS_DEASSERT : begin
-                if(trans_done) NS = ST_DONE;
+                if(trans_done)  NS = ST_DONE;	
                 else NS = ST_CS_DEASSERT;
             end
             ST_DONE : begin
@@ -230,7 +227,6 @@ module QSPI #(
     
     always @(posedge SCLK or negedge SRESETn) begin
         if(!SRESETn) begin
-		$display(" dut SRESETn is active ");
             OPCODE <= 0;
             ADDR_LEN <= 0;
             ADDR <= 0;
@@ -294,7 +290,6 @@ module QSPI #(
                     data_count <= 0;
                 end
                 ST_CS_ASSERT : begin
-		   $display("dut 2nd state should be 1");
                     trans_done <= 0;
                     CSn <= 0;
                     BUSY <= 1;
@@ -369,7 +364,7 @@ module QSPI #(
                     BL <= REM >= BYTES ? BYTES[2:0] : REM[2:0];
                 end
                 ST_CS_DEASSERT : begin
-		
+	
                     LW <= 3;
                     trans_done <= 0;
                     CSn <= 1;

@@ -1,4 +1,4 @@
-class apb_monitor extends uvm_monitor;
+/*class apb_monitor extends uvm_monitor;
 
     `uvm_component_utils(apb_monitor)
 
@@ -36,6 +36,7 @@ class apb_monitor extends uvm_monitor;
 
 endclass
 
+*/
 
 class apb_monitor extends uvm_monitor;
 
@@ -55,6 +56,7 @@ class apb_monitor extends uvm_monitor;
     bit [8:0]  data_length;
     bit [7:0]  line_width;
     bit [3:0]  enable;
+    bit [2047:0] data;
 
     function new(string name = "apb_monitor", uvm_component parent);
         super.new(name, parent);
@@ -111,6 +113,9 @@ class apb_monitor extends uvm_monitor;
                         `DATA_LENGTH_ADDR:
                             data_length = tr.pwdata[8:0];
 
+			`DATA_ADDR: 
+    			    data = tr.pwdata[31:0];
+
                         `LINE_WIDTH_ADDR:
                             line_width = tr.pwdata[7:0];
 
@@ -118,6 +123,7 @@ class apb_monitor extends uvm_monitor;
                             enable = tr.pwdata[3:0];
 
                         `START_ADDR: begin
+			    qspi_tr = '0;
 
                             qspi_tr.is_indirect    = 1'b1;
                             qspi_tr.opcode         = opcode;
@@ -126,10 +132,11 @@ class apb_monitor extends uvm_monitor;
                             qspi_tr.mode           = mode;
                             qspi_tr.dummy_cycles   = dummy_cycles;
                             qspi_tr.data_length    = data_length;
+			    qspi_tr.data           = data;
                             qspi_tr.line_width     = line_width;
                             qspi_tr.enable         = enable;
 
-                            `uvm_info("APB_MONITOR", $sformatf("QSPI INDIRECT: OPCODE=%02h ADDRESS=%08h ADDR_LEN=%0d DATA_LEN=%0d", qspi_tr.opcode, qspi_tr.address, qspi_tr.address_length, qspi_tr.data_length), UVM_MEDIUM)
+                            `uvm_info("APB_MONITOR", $sformatf("QSPI INDIRECT: OPCODE=%02h ADDRESS=%08h ADDR_LEN=%0d DATA_LEN=%0d DATA = %0h", qspi_tr.opcode, qspi_tr.address, qspi_tr.address_length, qspi_tr.data_length, qspi_tr.data), UVM_MEDIUM)
 
                             ap_qspi.write(qspi_tr);
 

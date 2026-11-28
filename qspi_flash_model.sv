@@ -30,17 +30,14 @@ class qspi_flash_model extends uvm_component;
         	wait (vif.csn === 1'b0);
 		$display("[%0t] QSPI_FLASH: CSn became LOW",$time);
         	repeat (8) begin
-		$display("check sclk = %0d",vif.sclk);
-            	@(posedge vif.sclk);
-		$display("reached 1");
-            	if (vif.csn !== 1'b0)begin
+            	  @(posedge vif.sclk);
+            	  if (vif.csn !== 1'b0)begin
 			$display("breaking");
                 	break;
-		end
-            	opcode = {opcode[6:0], vif.io_0};
-		$display("check opcode = %0d",opcode);
+		  end
+            	  opcode = {opcode[6:0], vif.io_0};
         	end
-            `uvm_info("QSPI_FLASH",$sformatf("final opcode = 0x%0h", opcode),UVM_MEDIUM)
+                `uvm_info("QSPI_FLASH",$sformatf("final opcode = 0x%0h", opcode),UVM_MEDIUM)
 
         	case (opcode)
             	// xip read
@@ -87,9 +84,27 @@ class qspi_flash_model extends uvm_component;
 			$display("done -model");
                 	end
             	end
-                //other read - Fast Read, Read Status Reg 1 (RDSR1), Read JEDEC ID (RDID)
-                
-
+		
+		8'h02: begin
+    			`uvm_info("QSPI_FLASH", "Page Program command detected", UVM_MEDIUM)
+    			// Address phase: 3 bytes, single-line
+    			repeat (24) begin
+        			@(posedge vif.sclk);
+        			if (vif.csn !== 1'b0)
+            				break;
+    			end
+    			// Data phase: 4 bytes = 32 bits, single-line
+    			repeat (32) begin
+       				@(posedge vif.sclk);
+        			if (vif.csn !== 1'b0)
+            				break;
+    			end
+    			// Flash does not drive the bus during Page Program
+    			vif.flash_oe = 4'b0000;
+    			vif.flash_io = 4'b0000;
+    			`uvm_info("QSPI_FLASH", "Page Program transaction received", UVM_MEDIUM)
+		end
+		 //other read - Fast Read, Read Status Reg 1 (RDSR1), Read JEDEC ID (RDID)
             	default: begin
                   	`uvm_error("QSPI_FLASH",$sformatf("unsupported opcode = 0x%02h",opcode))
             	end

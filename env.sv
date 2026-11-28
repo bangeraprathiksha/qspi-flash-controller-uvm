@@ -69,12 +69,29 @@ class qspi_env extends uvm_env;
         qspi_agt.mon.ap_qspi.connect(s.sport_qspi);
 
         // Connect scoreboard
-        apb_agt.mon.ap_apb.connect(scb.ap_imp_apb);
-        ahb_agt.mon.ap_ahb.connect(scb.ap_imp_ahb);
-        qspi_agt.mon.ap_qspi.connect(scb.ap_imp_qspi);
+ //       apb_agt.mon.ap_apb.connect(scb.ap_imp_apb);
+  //      ahb_agt.mon.ap_ahb.connect(scb.ap_imp_ahb);
+    //    qspi_agt.mon.ap_qspi.connect(scb.ap_imp_qspi);
+
+
+// Connect scoreboard - normal bus transactions
+apb_agt.mon.ap_apb.connect(scb.ap_imp_apb);
+ahb_agt.mon.ap_ahb.connect(scb.ap_imp_ahb);
+
+// Connect scoreboard - actual QSPI transactions
+//qspi_agt.mon.ap_qspi.connect(scb.ap_imp_qspi);
+qspi_agt.mon.ap_qspi.connect(scb.qspi_fifo.analysis_export);
+
+// Connect scoreboard - expected QSPI requests
+apb_agt.mon.ap_qspi.connect(scb.ap_imp_apb_qspi);
+ahb_agt.mon.ap_qspi.connect(scb.ap_imp_ahb_qspi);
+
+reg_model.default_map.set_auto_predict(0);
+
 
         reg_model.default_map.set_auto_predict(0);
 
     endfunction
 
 endclass
+

@@ -14,6 +14,7 @@ typedef struct packed {
   bit [8:0]  data_length;
   bit [7:0]  line_width;
   bit [3:0]  enable;
+  bit [2047:0] data;
 } qspi_transaction_t;
 
 qspi_transaction_t indirect_queue[$];
@@ -29,3 +30,4 @@ qspi_transaction_t current_transaction;
 `define LINE_WIDTH_ADDR     32'h46
 `define DATA_ADDR           32'h4E
 `define START_ADDR          32'h6E
+`define ENABLE_ADDR         32'h00
