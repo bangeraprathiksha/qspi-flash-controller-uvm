@@ -138,11 +138,26 @@ module tb_top;
     uvm_config_db #(virtual qspi_intf)::set(null, "uvm_test_top.env.flash_model", "vif", qspi_if);
     run_test("qspi_test");
   end
+  
+  initial begin
 
-/*always @(qspi_if.sclk) begin
-  $display("[%0t] TB: qspi_if.sclk = %b, csn = %b",
-           $time, qspi_if.sclk, qspi_if.csn);
-end*/
+  $dumpfile("waveform.vcd");      // name of the VCD file
+
+  $dumpvars();           // dump variables from the testbench top
+
+    end
+
+   initial begin
+
+  $fsdbDumpfile("wave.fsdb");
+
+ $fsdbDumpvars();        // 0 = all levels below hdl_top
+
+  $fsdbDumpSVA;                     // optional: dump assertion results
+
+  end
+
+ 
 
 endmodule
 

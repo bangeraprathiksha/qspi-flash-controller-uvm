@@ -769,7 +769,7 @@ fFgpUvmPushButton                  	0
 fHsimChargeDecay                   	0
 fFgpUseAltEgLayout                 	0
 fHsCgOptFixLeaf                    	1
-fHsimDumpVars                      	0
+fHsimDumpVars                      	1
 fFgpTbReactiveLite                 	1
 fSkipMpTsUpdateOnStr               	0
 fHsCgOptCongLite                   	0
