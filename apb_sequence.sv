@@ -380,9 +380,7 @@ class apb_sequence extends uvm_reg_sequence;
 
         reg_model.status.read(status, rdata);
 
-        `uvm_info("QSPI_RAL_SEQ",
-                  $sformatf("Initial Status = %0h", rdata),
-                  UVM_MEDIUM)
+        `uvm_info("QSPI_RAL_SEQ",$sformatf("Initial Status = %0h", rdata),UVM_MEDIUM)
 
 
         // =====================================
@@ -434,7 +432,7 @@ class apb_sequence extends uvm_reg_sequence;
             // Start status read
             reg_model.start.write(status, 1'h1);
 
-            #5000;
+             #5000;
 
             // Read received status byte
             reg_model.data.read(status, rdata);
@@ -516,5 +514,3 @@ class apb_sequence extends uvm_reg_sequence;
     endtask
 
 endclass
-
-
