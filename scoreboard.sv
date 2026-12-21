@@ -1,4 +1,105 @@
 /*
+
+
+
+  
+//   function void compare_qspi_transaction(qspi_transaction_t expected_tr,qspi_transaction_t actual_tr);
+
+//     bit mismatch = 0;
+
+//     if (expected_tr.opcode !== actual_tr.opcode) begin
+//         mismatch = 1;
+//         `uvm_error("QSPI_SCB", "OPCODE mismatch")
+//     end
+
+//     case (expected_tr.opcode)
+//         8'h06: begin
+//             // WREN: Only opcode needs checking.
+//         end
+//         8'h05: begin
+//             // RDSR1: Check that status data is captured.
+//             `uvm_info("QSPI_SCB",$sformatf("Read Status Register = %02h", actual_tr.data),UVM_LOW)
+//         end
+
+//         8'h02: begin
+//             // Page Program
+//             if (expected_tr.address !== actual_tr.address || expected_tr.data !== actual_tr.data) begin
+//                 mismatch = 1;
+//                 `uvm_error("QSPI_SCB", "Page Program mismatch")
+//                 `uvm_error("QSPI_SCB", $sformatf("DATA mismatch: Expected=%0h Actual=%0h", expected_tr.data, actual_tr.data))
+//               `uvm_error("QSPI_SCB", $sformatf("ADDR mismatch: Expected=%0h Actual=%0h", expected_tr.address, actual_tr.address))
+                
+//             end
+//         end
+
+//         default: begin
+//             // Keep your existing comparisons for other opcodes.
+//         end
+
+//     endcase
+
+//     if (mismatch) begin
+//         fail_count++;
+//         `uvm_error("QSPI_SCB", "QSPI comparison FAILED")
+//     end
+//     else begin
+//         pass_count++;
+//         `uvm_info("QSPI_SCB", "QSPI comparison PASSED", UVM_LOW)
+//     end
+
+//   endfunction
+  
+//   // Compare expected and actual QSPI transactions
+//   function void compare_qspi_transaction(qspi_transaction_t expected_tr, qspi_transaction_t actual_tr);
+//         bit mismatch;
+//         mismatch = 1'b0;
+//         if (expected_tr.opcode !== actual_tr.opcode) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("OPCODE mismatch: Expected=%02h Actual=%02h", expected_tr.opcode, actual_tr.opcode))
+//         end
+//         if (expected_tr.address !== actual_tr.address) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("ADDRESS mismatch: Expected=%08h Actual=%08h",expected_tr.address, actual_tr.address))
+//         end
+//         if (expected_tr.address_length !== actual_tr.address_length) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("ADDRESS LENGTH mismatch: Expected=%0d Actual=%0d", expected_tr.address_length, actual_tr.address_length))
+//         end
+//         if (expected_tr.mode !== actual_tr.mode) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("MODE mismatch: Expected=%02h Actual=%02h",expected_tr.mode, actual_tr.mode))
+//         end
+//         if (expected_tr.dummy_cycles !== actual_tr.dummy_cycles) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB", $sformatf("DUMMY CYCLES mismatch: Expected=%0d Actual=%0d", expected_tr.dummy_cycles, actual_tr.dummy_cycles))
+//         end
+//         if (expected_tr.data_length !== actual_tr.data_length) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("DATA LENGTH mismatch: Expected=%0d Actual=%0d", expected_tr.data_length, actual_tr.data_length))
+//         end
+//         if (expected_tr.line_width !== actual_tr.line_width) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("LINE WIDTH mismatch: Expected=%02h Actual=%02h", expected_tr.line_width, actual_tr.line_width))
+//         end
+//         if (expected_tr.enable !== actual_tr.enable) begin
+//             mismatch = 1'b1;
+//             `uvm_error("QSPI_SCB",$sformatf("ENABLE mismatch: Expected=%0h Actual=%0h", expected_tr.enable, actual_tr.enable))
+//         end
+// 	if (expected_tr.data !== actual_tr.data) begin
+//     	    mismatch = 1'b1;
+//     	    `uvm_error("QSPI_SCB", $sformatf("DATA mismatch: Expected=%0h Actual=%0h", expected_tr.data, actual_tr.data))
+// 	end
+//         if (mismatch) begin
+//             fail_count++;
+//             `uvm_error("QSPI_SCB", "QSPI transaction comparison FAILED")
+//         end
+//         else begin
+//             pass_count++;
+//             `uvm_info("QSPI_SCB","QSPI transaction comparison PASSED",UVM_LOW)
+//         end
+//   endfunction
+
+
 `uvm_analysis_imp_decl(_apb)
 `uvm_analysis_imp_decl(_ahb)
 `uvm_analysis_imp_decl(_apb_qspi)
@@ -386,7 +487,7 @@ class scoreboard extends uvm_scoreboard;
 
         ap_imp_apb      = new("ap_imp_apb", this);
         ap_imp_ahb      = new("ap_imp_ahb", this);
-	     spi_fifo       = new("qspi_fifo", this);
+	    qspi_fifo       = new("qspi_fifo", this);
         ap_imp_apb_qspi = new("ap_imp_apb_qspi", this);
         ap_imp_ahb_qspi = new("ap_imp_ahb_qspi", this);
 
@@ -560,32 +661,20 @@ endfunction
 
     // 9. Decode data
     index = data_start;
-//     if (expected_tr.enable[1] || expected_tr.enable[0]) begin
-//         for (int i = 0; i < data_cycles; i++) begin
-//             actual_tr.data = (actual_tr.data << data_lanes) | get_io_data(index, data_lanes);
-//             index++;
-//         end
-//     end
-    // 9. Decode data
-index = data_start;
 
-if (expected_tr.enable[1] || expected_tr.enable[0]) begin
-    for (int i = 0; i < data_cycles; i++) begin
-
+    if (expected_tr.enable[1] || expected_tr.enable[0]) begin
+      for (int i = 0; i < data_cycles; i++) begin
         if (expected_tr.enable[0]) begin
             // Read data from flash
-            actual_tr.data = (actual_tr.data << data_lanes) |
-                             get_read_data(index, data_lanes);
+          actual_tr.data = (actual_tr.data << data_lanes) | get_read_data(index, data_lanes);
         end
         else begin
             // Write data to flash
-            actual_tr.data = (actual_tr.data << data_lanes) |
-                             get_io_data(index, data_lanes);
+            actual_tr.data = (actual_tr.data << data_lanes) | get_io_data(index, data_lanes);
         end
-
         index++;
+      end
     end
-end
     `uvm_info("QSPI_SCB", $sformatf("actual_data =%0h", actual_tr.data), UVM_MEDIUM)
 
     // 10. Fill other information
@@ -628,7 +717,7 @@ end
         forever begin
             qspi_fifo.get(sample);
             if (sample.csn === 1'b1) begin
-		`uvm_info("SCB", "Csn is deasserted",UVM_LOW)
+		      `uvm_info("SCB", "Csn is deasserted",UVM_LOW)
                 break;
             end
             sample_queue.push_back(sample);
@@ -654,112 +743,62 @@ end
     end
   endtask
   
-function void compare_qspi_transaction(
-    qspi_transaction_t expected_tr,
-    qspi_transaction_t actual_tr
-);
+  
+  function void compare_qspi_transaction( qspi_transaction_t expected_tr, qspi_transaction_t actual_tr);
 
-    bit mismatch = 0;
+    bit mismatch = 1'b0;
 
+    // 1. Compare opcode
     if (expected_tr.opcode !== actual_tr.opcode) begin
-        mismatch = 1;
-        `uvm_error("QSPI_SCB", "OPCODE mismatch")
+        mismatch = 1'b1;
+        `uvm_error("QSPI_SCB",$sformatf("OPCODE mismatch: Expected=%02h Actual=%02h",expected_tr.opcode, actual_tr.opcode))
     end
 
-    case (expected_tr.opcode)
-
-        8'h06: begin
-            // WREN: Only opcode needs checking.
+    // 2. Compare address if address phase is enabled
+    if (expected_tr.enable[3]) begin
+        if (expected_tr.address !== actual_tr.address) begin
+            mismatch = 1'b1;
+            `uvm_error("QSPI_SCB",$sformatf("ADDRESS mismatch: Expected=%08h Actual=%08h",expected_tr.address, actual_tr.address))
         end
+    end
 
-        8'h05: begin
-            // RDSR1: Check that status data is captured.
-            `uvm_info("QSPI_SCB",
-                $sformatf("Read Status Register = %02h", actual_tr.data),
-                UVM_LOW)
+    // 3. Compare mode if mode phase is enabled
+    if (expected_tr.enable[2]) begin
+        if (expected_tr.mode !== actual_tr.mode) begin
+            mismatch = 1'b1;
+            `uvm_error("QSPI_SCB",$sformatf("MODE mismatch: Expected=%02h Actual=%02h",expected_tr.mode, actual_tr.mode))
         end
+    end
 
-        8'h02: begin
-            // Page Program
-            if (expected_tr.address !== actual_tr.address ||
-                expected_tr.data !== actual_tr.data) begin
-                mismatch = 1;
-                `uvm_error("QSPI_SCB", "Page Program mismatch")
-                `uvm_error("QSPI_SCB", $sformatf("DATA mismatch: Expected=%0h Actual=%0h", expected_tr.data, actual_tr.data))
-                
-            end
-        end
+    // 4. Compare dummy cycles
+    if (expected_tr.dummy_cycles !== actual_tr.dummy_cycles) begin
+        mismatch = 1'b1;
+        `uvm_error("QSPI_SCB",$sformatf("DUMMY CYCLES mismatch: Expected=%0d Actual=%0d",expected_tr.dummy_cycles, actual_tr.dummy_cycles))
+    end
 
-        default: begin
-            // Keep your existing comparisons for other opcodes.
-        end
+    // 5. Compare data for Page Program
+    if (expected_tr.data !== actual_tr.data) begin
+        mismatch = 1'b1;
+        `uvm_error("QSPI_SCB",$sformatf("DATA mismatch: Expected=%0h Actual=%0h",expected_tr.data, actual_tr.data))
+    end
 
-    endcase
-
+    // 6. Display status
     if (mismatch) begin
         fail_count++;
-        `uvm_error("QSPI_SCB", "QSPI comparison FAILED")
+        `uvm_error("QSPI_SCB","QSPI transaction comparison FAILED")
     end
     else begin
         pass_count++;
-        `uvm_info("QSPI_SCB", "QSPI comparison PASSED", UVM_LOW)
+        `uvm_info("QSPI_SCB","QSPI transaction comparison PASSED", UVM_LOW)
     end
 
-endfunction
-//   // Compare expected and actual QSPI transactions
-//   function void compare_qspi_transaction(qspi_transaction_t expected_tr, qspi_transaction_t actual_tr);
-//         bit mismatch;
-//         mismatch = 1'b0;
-//         if (expected_tr.opcode !== actual_tr.opcode) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("OPCODE mismatch: Expected=%02h Actual=%02h", expected_tr.opcode, actual_tr.opcode))
-//         end
-//         if (expected_tr.address !== actual_tr.address) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("ADDRESS mismatch: Expected=%08h Actual=%08h",expected_tr.address, actual_tr.address))
-//         end
-//         if (expected_tr.address_length !== actual_tr.address_length) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("ADDRESS LENGTH mismatch: Expected=%0d Actual=%0d", expected_tr.address_length, actual_tr.address_length))
-//         end
-//         if (expected_tr.mode !== actual_tr.mode) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("MODE mismatch: Expected=%02h Actual=%02h",expected_tr.mode, actual_tr.mode))
-//         end
-//         if (expected_tr.dummy_cycles !== actual_tr.dummy_cycles) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB", $sformatf("DUMMY CYCLES mismatch: Expected=%0d Actual=%0d", expected_tr.dummy_cycles, actual_tr.dummy_cycles))
-//         end
-//         if (expected_tr.data_length !== actual_tr.data_length) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("DATA LENGTH mismatch: Expected=%0d Actual=%0d", expected_tr.data_length, actual_tr.data_length))
-//         end
-//         if (expected_tr.line_width !== actual_tr.line_width) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("LINE WIDTH mismatch: Expected=%02h Actual=%02h", expected_tr.line_width, actual_tr.line_width))
-//         end
-//         if (expected_tr.enable !== actual_tr.enable) begin
-//             mismatch = 1'b1;
-//             `uvm_error("QSPI_SCB",$sformatf("ENABLE mismatch: Expected=%0h Actual=%0h", expected_tr.enable, actual_tr.enable))
-//         end
-// 	if (expected_tr.data !== actual_tr.data) begin
-//     	    mismatch = 1'b1;
-//     	    `uvm_error("QSPI_SCB", $sformatf("DATA mismatch: Expected=%0h Actual=%0h", expected_tr.data, actual_tr.data))
-// 	end
-//         if (mismatch) begin
-//             fail_count++;
-//             `uvm_error("QSPI_SCB", "QSPI transaction comparison FAILED")
-//         end
-//         else begin
-//             pass_count++;
-//             `uvm_info("QSPI_SCB","QSPI transaction comparison PASSED",UVM_LOW)
-//         end
-//   endfunction
+  endfunction
+
 
   // Report phase
   function void report_phase(uvm_phase phase);
         super.report_phase(phase);
-        `uvm_info("QSPI_SCB",$sformatf("APB Transactions       = %0d", apb_count), UVM_LOW)
+        `uvm_info("QSPI_SCB", $sformatf("APB Transactions       = %0d", apb_count), UVM_LOW)
         `uvm_info("QSPI_SCB", $sformatf("AHB Transactions       = %0d", ahb_count), UVM_LOW)
         `uvm_info("QSPI_SCB", $sformatf("QSPI Transactions      = %0d", qspi_count), UVM_LOW)
         `uvm_info("QSPI_SCB", $sformatf("Passed Comparisons     = %0d", pass_count), UVM_LOW)
