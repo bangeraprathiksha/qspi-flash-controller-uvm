@@ -18,7 +18,7 @@ class virtual_sequence extends uvm_sequence;
     	ahb_seq = ahb_sequence::type_id::create("ahb_seq");
 
     	// Pass register model
-    	apb_seq.model = p_sequencer.reg_model;
+    	apb_seq.reg_model = p_sequencer.reg_model;
 
     	apb_seq.start(p_sequencer.apb_seqr);
 //    	ahb_seq.start(p_sequencer.ahb_seqr);
@@ -29,4 +29,3 @@ class virtual_sequence extends uvm_sequence;
 
 
 endclass
-
