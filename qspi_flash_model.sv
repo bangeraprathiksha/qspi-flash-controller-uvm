@@ -125,6 +125,7 @@ endclass*/
 class qspi_flash_model extends uvm_component;
 
     `uvm_component_utils(qspi_flash_model)
+    uvm_analysis_port #(bit [31:0]) ap_read_data;
 
     virtual qspi_intf vif;
 
@@ -141,6 +142,7 @@ class qspi_flash_model extends uvm_component;
 
     function new(string name = "qspi_flash_model",uvm_component parent = null);
         super.new(name, parent);
+        ap_read_data = new("ap_read_data", this);
     endfunction
 
 
@@ -160,12 +162,13 @@ class qspi_flash_model extends uvm_component;
         vif.flash_io = 4'b0000;
 
         forever begin
+          $display("started--------------------------------");
 
             opcode = 8'h00;
             // Wait for chip select
             wait (vif.csn === 1'b0);
 
-            $display("[%0t] QSPI FLASH: CSn LOW", $time);
+            $display("[%0t]------------------------------ QSPI FLASH: CSn LOW", $time);
 
             // =====================================
             // OPCODE PHASE
@@ -271,9 +274,8 @@ class qspi_flash_model extends uvm_component;
                     if (vif.csn === 1'b0) begin
                         read_data = $urandom;
                         `uvm_info("QSPI_FLASH",$sformatf("Read data = 0x%08h",read_data),UVM_MEDIUM)
-                        expected_data_queue.push_back(read_data);
+                        ap_read_data.write(read_data);
                         vif.flash_oe = 1'b1;
-                      
                         // First nibble
                         vif.flash_io = read_data[31:28];
 
