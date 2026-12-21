@@ -386,7 +386,7 @@ class scoreboard extends uvm_scoreboard;
 
         ap_imp_apb      = new("ap_imp_apb", this);
         ap_imp_ahb      = new("ap_imp_ahb", this);
-	qspi_fifo       = new("qspi_fifo", this);
+	     spi_fifo       = new("qspi_fifo", this);
         ap_imp_apb_qspi = new("ap_imp_apb_qspi", this);
         ap_imp_ahb_qspi = new("ap_imp_ahb_qspi", this);
 
@@ -413,7 +413,6 @@ class scoreboard extends uvm_scoreboard;
     function void write_apb_qspi(qspi_transaction_t tr);
         indirect_queue.push_back(tr);
         `uvm_info("QSPI_SCB", $sformatf("Expected INDIRECT transaction queued: OPCODE=%02h ADDRESS=%08h", tr.opcode, tr.address),UVM_MEDIUM)
-
     endfunction
     
     // Expected XIP transaction from AHB monitor
@@ -435,7 +434,7 @@ class scoreboard extends uvm_scoreboard;
     case (lanes)
         1: return {3'b000, sample_queue[index].io_1};
         2: return {2'b00, sample_queue[index].io_1,
-                            sample_queue[index].io_0};
+                          sample_queue[index].io_0};
         4: return {sample_queue[index].io_3,
                    sample_queue[index].io_2,
                    sample_queue[index].io_1,
@@ -619,7 +618,8 @@ end
         do begin
             qspi_fifo.get(sample);
         end while (sample.csn !== 1'b0);
-	`uvm_info("SCB",$sformatf("Recieved 1st trsnafer IO[3:0]=%b%b%b%b",sample.io_3,sample.io_2,sample.io_1,sample.io_0),UVM_LOW)	
+	    
+        `uvm_info("SCB",$sformatf("Recieved 1st trsnafer IO[3:0]=%b%b%b%b",sample.io_3,sample.io_2,sample.io_1,sample.io_0),UVM_LOW)	
 
         // Store the first QSPI sample
         sample_queue.push_back(sample);
