@@ -20,7 +20,7 @@ class ahb_sequence extends uvm_sequence #(ahb_seq_item);
     })
 
     `uvm_error("AHB_SEQ", "Randomization failed")
-      
+#5000;      
     finish_item(req);
 
   endtask

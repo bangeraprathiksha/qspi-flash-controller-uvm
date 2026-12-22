@@ -203,3 +203,7 @@
   CREATE_STREAM @10525 {NAME:ahb_seq T:Transactions SCOPE:uvm_test_top.env.ahb_agt.seqr STREAM:1892}
   CREATE_STREAM @0 {NAME:v_seq T:Transactions SCOPE:uvm_test_top.env.v_seqr STREAM:1238}
   CREATE_STREAM @0 {NAME:ahb_seq T:Transactions SCOPE:uvm_test_top.env.ahb_agt.seqr STREAM:1255}
+  CREATE_STREAM @0 {NAME:v_seq T:Transactions SCOPE:uvm_test_top.env.v_seqr STREAM:1238}
+  CREATE_STREAM @0 {NAME:ahb_seq T:Transactions SCOPE:uvm_test_top.env.ahb_agt.seqr STREAM:1255}
+  CREATE_STREAM @0 {NAME:v_seq T:Transactions SCOPE:uvm_test_top.env.v_seqr STREAM:1238}
+  CREATE_STREAM @0 {NAME:ahb_seq T:Transactions SCOPE:uvm_test_top.env.ahb_agt.seqr STREAM:1255}

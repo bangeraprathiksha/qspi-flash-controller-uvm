@@ -22,7 +22,7 @@ fell.log top.sv
 -picarchive -P /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab \
 -fsdb -sverilog -gen_obj top.sv  
                          Chronologic VCS (TM)
-      Version Q-2020.03-SP2-8_Full64 -- Tue Dec 22 14:36:42 2026
+      Version Q-2020.03-SP2-8_Full64 -- Tue Dec 22 14:50:07 2026
                Copyright (c) 1991-2020 by Synopsys Inc.
                          ALL RIGHTS RESERVED
 
@@ -473,8 +473,10 @@ Starting vcs inline pass...
 
 15 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
-	However, due to incremental compilation, only 1 module needs to be compiled. 
-( cd csrc ; make -f Makefile SNPS_VCS_TMPDIR=/tmp/vcs_20261222090642_34264 product \
+recompiling module uvm_custom_install_verdi_recording
+Both modules done.
+	However, due to incremental compilation, only 2 modules need to be compiled. 
+( cd csrc ; make -f Makefile SNPS_VCS_TMPDIR=/tmp/vcs_20261222092006_43169 product \
 )
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 ld -shared  -Bsymbolic   -o .//../simv.daidir//_cuarc0.so objs/amcQw_d.o 
@@ -483,7 +485,7 @@ if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib \
 -L/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib  -Wl,-rpath-link=./ \
-/usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o     _34742_archive_1.so _prev_archive_1.so \
+/usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o     _43574_archive_1.so _prev_archive_1.so \
 _cuarc0.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
 rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
 -luclinative /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_tls.o \
@@ -496,9 +498,9 @@ Running simv -V +v2k -a fell.log
 Command: /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/./simv -V +v2k -a fell.log
 Chronologic VCS simulator copyright 1991-2020
 Contains Synopsys proprietary information.
-Compiler version Q-2020.03-SP2-8_Full64; Runtime version Q-2020.03-SP2-8_Full64;  Dec 22 14:37 2026
+Compiler version Q-2020.03-SP2-8_Full64; Runtime version Q-2020.03-SP2-8_Full64;  Dec 22 14:50 2026
 VCS Build Date = Sep 11 2021 20:22:52
-Start run at Dec 22 14:37 2026
+Start run at Dec 22 14:50 2026
 
 UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
@@ -537,24 +539,24 @@ UVM_INFO virtual_sequence.sv(15) @ 0: uvm_test_top.env.v_seqr@@v_seq [VSEQ] Star
 UVM_INFO qspi_monitor.sv(62) @ 0: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
 UVM_INFO qspi_monitor.sv(63) @ 0: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=xxxx
 started driver
-UVM_INFO ahb_monitor.sv(85) @ 63: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] ADDR=1000 TRANS=10 WRITE=0
-UVM_INFO scoreboard.sv(514) @ 63: uvm_test_top.env.scb [QSPI_SCB] AHB transaction received: ADDR=1000 WRITE=0
-UVM_INFO ahb_monitor.sv(113) @ 63: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] XIP REQUEST: OPCODE=eb ADDRESS=00001000 ADDR_LEN=3 MODE=ff DUMMY=4 DATA_LEN=4
-UVM_INFO scoreboard.sv(526) @ 63: uvm_test_top.env.scb [QSPI_SCB] Expected XIP transaction queued: OPCODE=eb ADDRESS=00001000
-UVM_INFO ahb_driver.sv(65) @ 63: uvm_test_top.env.ahb_agt.drv [AHB_DRV] Read completed: addr=00001000 data=00000000
-UVM_INFO virtual_sequence.sv(26) @ 63: uvm_test_top.env.v_seqr@@v_seq [VSEQ] QSPI virtual sequence completed
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 63: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO subscriber.sv(142) @ 63: uvm_test_top.env.s [COVERAGE] APB Coverage  = 0.00%
-UVM_INFO subscriber.sv(143) @ 63: uvm_test_top.env.s [COVERAGE] AHB Coverage  = 35.00%
-UVM_INFO subscriber.sv(144) @ 63: uvm_test_top.env.s [COVERAGE] QSPI Coverage = 16.67%
-UVM_INFO scoreboard.sv(814) @ 63: uvm_test_top.env.scb [QSPI_SCB] APB Transactions       = 0
-UVM_INFO scoreboard.sv(815) @ 63: uvm_test_top.env.scb [QSPI_SCB] AHB Transactions       = 1
-UVM_INFO scoreboard.sv(816) @ 63: uvm_test_top.env.scb [QSPI_SCB] QSPI Transactions      = 0
-UVM_INFO scoreboard.sv(817) @ 63: uvm_test_top.env.scb [QSPI_SCB] Passed Comparisons     = 0
-UVM_INFO scoreboard.sv(818) @ 63: uvm_test_top.env.scb [QSPI_SCB] Failed Comparisons     = 0
-UVM_INFO scoreboard.sv(819) @ 63: uvm_test_top.env.scb [QSPI_SCB] Pending Indirect Queue = 0
-UVM_INFO scoreboard.sv(820) @ 63: uvm_test_top.env.scb [QSPI_SCB] Pending XIP Queue      = 1
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 63: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO ahb_monitor.sv(85) @ 5061: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] ADDR=1000 TRANS=10 WRITE=0
+UVM_INFO scoreboard.sv(514) @ 5061: uvm_test_top.env.scb [QSPI_SCB] AHB transaction received: ADDR=1000 WRITE=0
+UVM_INFO ahb_monitor.sv(113) @ 5061: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] XIP REQUEST: OPCODE=eb ADDRESS=00001000 ADDR_LEN=3 MODE=ff DUMMY=4 DATA_LEN=4
+UVM_INFO scoreboard.sv(526) @ 5061: uvm_test_top.env.scb [QSPI_SCB] Expected XIP transaction queued: OPCODE=eb ADDRESS=00001000
+UVM_INFO ahb_driver.sv(65) @ 5061: uvm_test_top.env.ahb_agt.drv [AHB_DRV] Read completed: addr=00001000 data=00000000
+UVM_INFO virtual_sequence.sv(26) @ 5061: uvm_test_top.env.v_seqr@@v_seq [VSEQ] QSPI virtual sequence completed
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 5061: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO subscriber.sv(142) @ 5061: uvm_test_top.env.s [COVERAGE] APB Coverage  = 0.00%
+UVM_INFO subscriber.sv(143) @ 5061: uvm_test_top.env.s [COVERAGE] AHB Coverage  = 35.00%
+UVM_INFO subscriber.sv(144) @ 5061: uvm_test_top.env.s [COVERAGE] QSPI Coverage = 16.67%
+UVM_INFO scoreboard.sv(814) @ 5061: uvm_test_top.env.scb [QSPI_SCB] APB Transactions       = 0
+UVM_INFO scoreboard.sv(815) @ 5061: uvm_test_top.env.scb [QSPI_SCB] AHB Transactions       = 1
+UVM_INFO scoreboard.sv(816) @ 5061: uvm_test_top.env.scb [QSPI_SCB] QSPI Transactions      = 0
+UVM_INFO scoreboard.sv(817) @ 5061: uvm_test_top.env.scb [QSPI_SCB] Passed Comparisons     = 0
+UVM_INFO scoreboard.sv(818) @ 5061: uvm_test_top.env.scb [QSPI_SCB] Failed Comparisons     = 0
+UVM_INFO scoreboard.sv(819) @ 5061: uvm_test_top.env.scb [QSPI_SCB] Pending Indirect Queue = 0
+UVM_INFO scoreboard.sv(820) @ 5061: uvm_test_top.env.scb [QSPI_SCB] Pending XIP Queue      = 1
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 5061: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -565,7 +567,7 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(894) @ 63: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(894) @ 5061: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -586,9 +588,9 @@ UVM_FATAL :    0
 [VSEQ]     2
 
 $finish called from file "/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time                   63
+$finish at simulation time                 5061
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 63
-CPU Time:      0.810 seconds;       Data structure size:   0.7Mb
-Tue Dec 22 14:37:07 2026
-CPU time: 16.925 seconds to compile + .499 seconds to elab + .928 seconds to link + .908 seconds in simulation
+Time: 5061
+CPU Time:      0.880 seconds;       Data structure size:   0.7Mb
+Tue Dec 22 14:50:33 2026
+CPU time: 18.524 seconds to compile + .546 seconds to elab + 1.057 seconds to link + .974 seconds in simulation
