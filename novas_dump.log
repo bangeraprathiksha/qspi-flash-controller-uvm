@@ -142,7 +142,7 @@ Limit information:
 cputime		unlimited
 filesize		unlimited
 datasize		unlimited
-stacksize		8209 kbytes
+stacksize		8202 kbytes
 coredumpsize		0 kbytes
 memoryuse		unlimited
 vmemoryuse		unlimited
@@ -153,8 +153,8 @@ maxproc		4096
 (Special)Runtime environment variables:
 
 Runtime environment variables:
-REMOTEHOST=49.207.221.254
-XDG_SESSION_ID=115237
+REMOTEHOST=mail11.mirafra.com
+XDG_SESSION_ID=116928
 HOSTNAME=feserver.mirafra.com
 UNAME=/bin/uname
 SCRNAME=vcs
@@ -163,13 +163,13 @@ HOST=feserver.mirafra.com
 SHELL=/bin/bash
 TERM=xterm-256color
 HISTSIZE=1000
-SSH_CLIENT=49.207.221.254 26269 22
+SSH_CLIENT=202.83.17.88 58961 22
 VCS_LOG_FILE=fell.log
 QTDIR=/usr/lib64/qt-3.3
 QTINC=/usr/lib64/qt-3.3/include
-SSH_TTY=/dev/pts/325
+SSH_TTY=/dev/pts/494
 LC_ALL=C
-SNPS_VCS_INTERNAL_ROOT_PID=87072
+SNPS_VCS_INTERNAL_ROOT_PID=34264
 QT_GRAPHICSSYSTEM_CHECKED=1
 GROUP=prathikshapoojary
 USER=prathikshapoojary
@@ -186,9 +186,9 @@ Prime_HOME=/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2
 PATH=.:/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/prathikshapoojary/bin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin
 MAIL=/var/spool/mail/prathikshapoojary
 SNPSLMD_QUEUE=true
-SNPS_VCS_INTERNAL_CURR_PID=87072
+SNPS_VCS_INTERNAL_CURR_PID=34264
 VERDI_HOME=/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8
-PWD=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm
+PWD=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm
 VCS_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8
 LANG=en_US.UTF-8
 ICC_HOME=/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1
@@ -197,7 +197,7 @@ VCS_UVM_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1
 HISTCONTROL=ignoredups
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 VCS_ARG_ADDED_FOR_TMP=1
-SNPS_VCS_TMPDIR=/tmp/vcs_20261214113804_87072
+SNPS_VCS_TMPDIR=/tmp/vcs_20261222090642_34264
 HOME=/home/prathikshapoojary
 SHLVL=3
 OSTYPE=linux
@@ -209,16 +209,16 @@ MACHTYPE=x86_64
 LOGNAME=prathikshapoojary
 SPYGLASS_HOME=/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
 QTLIB=/usr/lib64/qt-3.3/lib
-SNPS_VCS_INTERNAL_ROOT_START_TIME=1797248284.435808309
-SSH_CONNECTION=49.207.221.254 26269 192.168.1.16 22
+SNPS_VCS_INTERNAL_ROOT_START_TIME=1797930402.306702701
+SSH_CONNECTION=202.83.17.88 58961 192.168.1.16 22
 XDG_DATA_DIRS=/home/prathikshapoojary/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
 LESSOPEN=||/usr/bin/lesspipe.sh %s
-sysc_uni_pwd=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm
+sysc_uni_pwd=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm
 XDG_RUNTIME_DIR=/run/user/6091
 VCS_ARCH=linux64
 TOOL_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64
 _=./simv
-OLDPWD=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/simv.daidir/debug_dump/fsearch
+OLDPWD=/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/simv.daidir/debug_dump/fsearch
 VCS_PATHMAP_PRELOAD_DONE=1
 VCS_EXEC_DONE=1
 DVE=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/gui/dve
@@ -231,8 +231,8 @@ argv[2]=+v2k
 argv[3]=-a
 argv[4]=fell.log
 232 profile - 100
-          CPU/Mem usage: 0.210 sys,  0.450 user,  350.12M mem
-233 Elapsed time:    0:00:02    Mon Dec 14 17:08:32 2026
+          CPU/Mem usage: 0.200 sys,  0.430 user,  350.31M mem
+233 Elapsed time:    0:00:02    Tue Dec 22 14:37:06 2026
 234 pliAppInit
 235 FSDB_GATE is set.
 236 FSDB_RTL is set.
@@ -248,7 +248,7 @@ argv[4]=fell.log
 246 argv[0]: (wave.fsdb)
 247 *Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
 248 *Verdi* : Create FSDB file 'wave.fsdb'
-249 compile option from '/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/simv.daidir/vcs_rebuild'.
+249 compile option from '/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/simv.daidir/vcs_rebuild'.
 250   "vcs '-V' '-R' '-full64' '-sverilog' '-ntb_opts' 'uvm-1.2' '+v2k' '-debug_access+all' '-l' 'fell.log' 'top.sv' 2>&1"
 251 DVDI_is_vir_unload_enabled is enable
 252 FSDB_VCS_ENABLE_NATIVE_VC is enable
@@ -259,67 +259,67 @@ argv[4]=fell.log
 257 *Verdi* : Begin traversing the scopes, layer (0).
 258 *Verdi* : End of traversing.
 259 pliAppHDL_DumpVarComplete traverse var: profile - 
-          CPU/Mem usage: 0.240 sys,  0.530 user,  451.14M mem
-                   incr: 0.020 sys,  0.080 user,  9.27M mem
-                   accu: 0.020 sys,  0.080 user,  9.27M mem
-              accu incr: 0.020 sys,  0.080 user,  9.27M mem
+          CPU/Mem usage: 0.230 sys,  0.510 user,  451.25M mem
+                   incr: 0.020 sys,  0.070 user,  9.20M mem
+                   accu: 0.020 sys,  0.070 user,  9.20M mem
+              accu incr: 0.020 sys,  0.070 user,  9.20M mem
 
-          Count usage: 438 var,  368 idcode,  260 callback
-                 incr: 438 var,  368 idcode,  260 callback
-                 accu: 438 var,  368 idcode,  260 callback
-            accu incr: 438 var,  368 idcode,  260 callback
-260 Elapsed time:    0:00:02    Mon Dec 14 17:08:32 2026
+          Count usage: 439 var,  369 idcode,  261 callback
+                 incr: 439 var,  369 idcode,  261 callback
+                 accu: 439 var,  369 idcode,  261 callback
+            accu incr: 439 var,  369 idcode,  261 callback
+260 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
 261 pliAppHDL_DumpVarComplete: profile - 
-          CPU/Mem usage: 0.240 sys,  0.530 user,  452.19M mem
+          CPU/Mem usage: 0.230 sys,  0.510 user,  452.30M mem
                    incr: 0.000 sys,  0.000 user,  1.05M mem
-                   accu: 0.020 sys,  0.080 user,  10.32M mem
+                   accu: 0.020 sys,  0.070 user,  10.25M mem
               accu incr: 0.000 sys,  0.000 user,  1.05M mem
 
-          Count usage: 438 var,  368 idcode,  260 callback
+          Count usage: 439 var,  369 idcode,  261 callback
                  incr: 0 var,  0 idcode,  0 callback
-                 accu: 438 var,  368 idcode,  260 callback
+                 accu: 439 var,  369 idcode,  261 callback
             accu incr: 0 var,  0 idcode,  0 callback
-262 Elapsed time:    0:00:02    Mon Dec 14 17:08:32 2026
+262 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
 263 sps_call_fsdbDumpsva_vd_main at 0 : top.sv(156)
 264 *Verdi* : Begin traversing the SVA assertions, layer (0).
 265 *Verdi* : End of traversing the SVA assertions.
 266 pliAppHDL_DumpSVAComplete traverse var: profile - 
-          CPU/Mem usage: 0.240 sys,  0.530 user,  452.19M mem
+          CPU/Mem usage: 0.230 sys,  0.510 user,  452.30M mem
                    incr: 0.000 sys,  0.000 user,  0.00M mem
                    accu: 0.000 sys,  0.000 user,  0.00M mem
               accu incr: 0.000 sys,  0.000 user,  0.00M mem
 
-          Count usage: 440 var,  370 idcode,  260 callback
+          Count usage: 441 var,  371 idcode,  261 callback
                  incr: 2 var,  2 idcode,  0 callback
                  accu: 2 var,  2 idcode,  0 callback
             accu incr: 2 var,  2 idcode,  0 callback
-267 Elapsed time:    0:00:02    Mon Dec 14 17:08:32 2026
+267 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
 268 pliAppHDL_DumpSVAComplete: profile - 
-          CPU/Mem usage: 0.240 sys,  0.530 user,  452.19M mem
+          CPU/Mem usage: 0.230 sys,  0.510 user,  452.30M mem
                    incr: 0.000 sys,  0.000 user,  0.00M mem
                    accu: 0.000 sys,  0.000 user,  0.00M mem
               accu incr: 0.000 sys,  0.000 user,  0.00M mem
 
-          Count usage: 440 var,  370 idcode,  260 callback
+          Count usage: 441 var,  371 idcode,  261 callback
                  incr: 0 var,  0 idcode,  0 callback
                  accu: 2 var,  2 idcode,  0 callback
             accu incr: 0 var,  0 idcode,  0 callback
-269 Elapsed time:    0:00:02    Mon Dec 14 17:08:32 2026
-270 End of simulation at 42865
-271 Elapsed time:    0:00:03    Mon Dec 14 17:08:33 2026
+269 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
+270 End of simulation at 63
+271 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
 272 Begin FSDB profile info:
-273 FSDB Writer : bc1(32998) bcn(5613) mtf/stf(0/0)
-FSDB Writer elapsed time : flush(0.010407) io wait(0.000000) theadpool wait(0.000000)
+273 FSDB Writer : bc1(298) bcn(240) mtf/stf(0/0)
+FSDB Writer elapsed time : flush(0.007432) io wait(0.000000) theadpool wait(0.000000)
 FSDB Writer cpu time : MT Compression : 0
 274 End FSDB profile info
 275 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
-276                      - BlockUsed:1 Acquire:51823 BufferUsed:599225
+276                      - BlockUsed:1 Acquire:297 BufferUsed:3636
 277                      - Flush:4 Expand:0 ProducerWait:0 ConsumerWait:0
-278                      - MainProducerTime:0.910128334 TotalConsumerTime:0.000000000
-279                      - ElapsedTime:0.256313000
-280 Producer   0 profile - BlockUsed:1 Acquire:51823 BufferUsed:599225
+278                      - MainProducerTime:0.822841546 TotalConsumerTime:0.000000000
+279                      - ElapsedTime:0.192133000
+280 Producer   0 profile - BlockUsed:1 Acquire:297 BufferUsed:3636
 281 Consumer   0 profile - Affinity:-1 CPUTime:0.000000000 LifeTime:0.000000000 (-nan%)
-282                      - BlockUsed:1 Acquire:51823 BufferUsed:599225
+282                      - BlockUsed:1 Acquire:297 BufferUsed:3636
 283 SimExit
-284 Elapsed time:    0:00:03    Mon Dec 14 17:08:33 2026
+284 Elapsed time:    0:00:03    Tue Dec 22 14:37:07 2026
 285 Sim process exit

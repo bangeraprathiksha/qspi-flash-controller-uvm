@@ -20,8 +20,8 @@ class virtual_sequence extends uvm_sequence;
     	// Pass register model
     	apb_seq.reg_model = p_sequencer.reg_model;
 
-    	apb_seq.start(p_sequencer.apb_seqr);
-//    	ahb_seq.start(p_sequencer.ahb_seqr);
+    	//apb_seq.start(p_sequencer.apb_seqr);
+    	ahb_seq.start(p_sequencer.ahb_seqr);
 
     	`uvm_info("VSEQ", "QSPI virtual sequence completed", UVM_MEDIUM)
 

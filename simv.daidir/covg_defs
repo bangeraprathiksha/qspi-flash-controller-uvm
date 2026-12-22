@@ -1,8 +1,8 @@
 global coverage_group 0 qspi_pkg::ENABLE::enable_cov __coverage_ENABLE.enable_cov unused_ENABLE_enable_cov_loop_label qspi_pkg 0 1 0 0 0  ( 0 
 )
  1 2
- 131 /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/register.sv
- 133 /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/subscriber.sv
+ 118 /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/register.sv
+ 120 /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/subscriber.sv
  12 0 0 0 1 0 0 0 0  1
 0
 0 0

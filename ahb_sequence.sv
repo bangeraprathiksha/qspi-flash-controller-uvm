@@ -18,6 +18,7 @@ class ahb_sequence extends uvm_sequence #(ahb_seq_item);
       hwrite == 1'b0;  
       haddr  == 32'h00001000;
     })
+
     `uvm_error("AHB_SEQ", "Randomization failed")
       
     finish_item(req);

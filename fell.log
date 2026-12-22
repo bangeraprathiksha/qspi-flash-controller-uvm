@@ -22,7 +22,7 @@ fell.log top.sv
 -picarchive -P /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab \
 -fsdb -sverilog -gen_obj top.sv  
                          Chronologic VCS (TM)
-      Version Q-2020.03-SP2-8_Full64 -- Mon Dec 14 17:08:05 2026
+      Version Q-2020.03-SP2-8_Full64 -- Tue Dec 22 14:36:42 2026
                Copyright (c) 1991-2020 by Synopsys Inc.
                          ALL RIGHTS RESERVED
 
@@ -459,14 +459,6 @@ Top Level Modules:
        tb_top
 No TimeScale specified
 
-Warning-[SV-ISC] Illegal Static Cast
-apb_sequence.sv, 371
-  Static casting in expression 'top_reg_block'(this.model)' is invalid.Please 
-  use dynamic cast $cast for runtime casting.VCS will internally convert this 
-  static cast to dynamic cast.
-  Please use the switch -error=SV-ISC to convert the warning to error.
-
-
 Warning-[SV-ANDNMD] Argument names do not match
 register.sv, 393
 uvm_pkg, "data_value"
@@ -481,11 +473,8 @@ Starting vcs inline pass...
 
 15 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
-recompiling module uvm_custom_install_verdi_recording
-recompiling package qspi_pkg
-3 of 15 modules done
-	However, due to incremental compilation, only 3 modules need to be compiled. 
-( cd csrc ; make -f Makefile SNPS_VCS_TMPDIR=/tmp/vcs_20261214113804_87072 product \
+	However, due to incremental compilation, only 1 module needs to be compiled. 
+( cd csrc ; make -f Makefile SNPS_VCS_TMPDIR=/tmp/vcs_20261222090642_34264 product \
 )
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 ld -shared  -Bsymbolic   -o .//../simv.daidir//_cuarc0.so objs/amcQw_d.o 
@@ -494,7 +483,7 @@ if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib \
 -L/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib  -Wl,-rpath-link=./ \
-/usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o     _87588_archive_1.so _prev_archive_1.so \
+/usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o     _34742_archive_1.so _prev_archive_1.so \
 _cuarc0.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
 rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
 -luclinative /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_tls.o \
@@ -504,12 +493,12 @@ _vcs_pli_stub_.o   /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/lin
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
 Running simv -V +v2k -a fell.log 
-Command: /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/./simv -V +v2k -a fell.log
+Command: /fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/./simv -V +v2k -a fell.log
 Chronologic VCS simulator copyright 1991-2020
 Contains Synopsys proprietary information.
-Compiler version Q-2020.03-SP2-8_Full64; Runtime version Q-2020.03-SP2-8_Full64;  Dec 14 17:08 2026
+Compiler version Q-2020.03-SP2-8_Full64; Runtime version Q-2020.03-SP2-8_Full64;  Dec 22 14:37 2026
 VCS Build Date = Sep 11 2021 20:22:52
-Start run at Dec 14 17:08 2026
+Start run at Dec 22 14:37 2026
 
 UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
@@ -543,630 +532,29 @@ FSDB Dumper for VCS, Release Verdi_Q-2020.03-SP2-8, Linux x86_64/64bit, 08/31/20
 *Verdi* : End of traversing.
 *Verdi* : Begin traversing the SVA assertions, layer (0).
 *Verdi* : End of traversing the SVA assertions.
+started--------------------------------
 UVM_INFO virtual_sequence.sv(15) @ 0: uvm_test_top.env.v_seqr@@v_seq [VSEQ] Starting QSPI virtual sequence
 UVM_INFO qspi_monitor.sv(62) @ 0: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
 UVM_INFO qspi_monitor.sv(63) @ 0: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=xxxx
 started driver
-UVM_INFO apb_driver.sv(52) @ 45: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=6f, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 55: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=6f, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 75: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6f WRITE=0 WDATA=0 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 75: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6f WRITE=0 WDATA=0 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 75: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 75: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 85: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=6f, pwdata=0
-started driver
-UVM_INFO apb_sequence.sv(383) @ 85: uvm_test_top.env.apb_agt.seqr@@apb_seq [QSPI_RAL_SEQ] Initial Status = 1
-UVM_INFO apb_driver.sv(52) @ 95: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 105: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 125: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=0 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 125: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=0 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 125: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 125: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 135: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 145: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-UVM_INFO apb_driver.sv(58) @ 155: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-UVM_INFO apb_monitor.sv(214) @ 175: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=6 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 175: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=6 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 175: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 175: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 185: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-started driver
-UVM_INFO apb_driver.sv(52) @ 195: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 205: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 225: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 225: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 225: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 225: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 235: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 245: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 255: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 275: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 275: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=1
-UVM_INFO apb_monitor.sv(295) @ 275: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=06 ADDRESS=00000000 ADDR_LEN=0 DATA_LEN=0 DATA=0 ENABLE=0
-UVM_INFO scoreboard.sv(415) @ 275: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=06 ADDRESS=00000000
-UVM_INFO apb_driver.sv(65) @ 275: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 275: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 285: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[655] QSPI FLASH: CSn LOW
-UVM_INFO qspi_monitor.sv(41) @ 855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 855: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 1015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 1095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 1175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 1255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 1335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 1415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(192) @ 1415: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x06
-UVM_INFO qspi_flash_model.sv(205) @ 1415: uvm_test_top.env.flash_model [QSPI_FLASH] Write Enable command detected
-[1415] FLASH WEL = 1
-UVM_INFO qspi_monitor.sv(62) @ 1615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 1615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(631) @ 1615: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 1615: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 8
-UVM_INFO scoreboard.sv(493) @ 1615: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 1615: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=0 MODE_BITS=0 DATA_BITS=0
-UVM_INFO scoreboard.sv(504) @ 1615: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 1615: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =6
-UVM_INFO scoreboard.sv(550) @ 1615: uvm_test_top.env.scb [QSPI_SCB] actual_address =0
-UVM_INFO scoreboard.sv(560) @ 1615: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 1615: uvm_test_top.env.scb [QSPI_SCB] actual_data =0
-UVM_INFO scoreboard.sv(601) @ 1615: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=06 ADDRESS=00000000 MODE=00 DUMMY=0 DATA=0
-UVM_INFO scoreboard.sv(705) @ 1615: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison PASSED
-UVM_INFO apb_driver.sv(52) @ 5285: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-UVM_INFO apb_driver.sv(58) @ 5295: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-UVM_INFO apb_monitor.sv(214) @ 5315: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=a RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5315: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=a RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5315: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5315: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5325: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-started driver
-UVM_INFO apb_driver.sv(52) @ 5335: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-UVM_INFO apb_driver.sv(58) @ 5345: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-UVM_INFO apb_monitor.sv(214) @ 5365: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=2 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5365: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=2 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5365: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5365: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5375: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-started driver
-UVM_INFO apb_driver.sv(52) @ 5385: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-UVM_INFO apb_driver.sv(58) @ 5395: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-UVM_INFO apb_monitor.sv(214) @ 5415: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=c WRITE=1 WDATA=3 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5415: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=c WRITE=1 WDATA=3 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5415: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5415: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5425: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-started driver
-UVM_INFO apb_driver.sv(52) @ 5435: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=1000
-UVM_INFO apb_driver.sv(58) @ 5445: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=1000
-UVM_INFO apb_monitor.sv(214) @ 5465: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=10 WRITE=1 WDATA=1000 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5465: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=10 WRITE=1 WDATA=1000 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5465: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5465: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5475: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=1000
-started driver
-UVM_INFO apb_driver.sv(52) @ 5485: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-UVM_INFO apb_driver.sv(58) @ 5495: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-UVM_INFO apb_monitor.sv(214) @ 5515: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=3d WRITE=1 WDATA=4 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5515: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=3d WRITE=1 WDATA=4 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5515: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5515: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5525: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-started driver
-UVM_INFO apb_driver.sv(52) @ 5535: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 5545: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 5565: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5565: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5565: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5565: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5575: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 5585: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=12345678
-UVM_INFO apb_driver.sv(58) @ 5595: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=12345678
-UVM_INFO apb_monitor.sv(214) @ 5615: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4e WRITE=1 WDATA=12345678 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5615: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4e WRITE=1 WDATA=12345678 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 5615: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5615: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5625: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=12345678
-started driver
-UVM_INFO apb_driver.sv(52) @ 5635: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 5645: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 5665: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 5665: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=1
-UVM_INFO apb_monitor.sv(295) @ 5665: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=02 ADDRESS=00001000 ADDR_LEN=3 DATA_LEN=4 DATA=12345678 ENABLE=a
-UVM_INFO scoreboard.sv(415) @ 5665: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=02 ADDRESS=00001000
-UVM_INFO apb_driver.sv(65) @ 5665: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 5665: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 5675: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[6015] QSPI FLASH: CSn LOW
-UVM_INFO qspi_monitor.sv(41) @ 6215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 6215: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 6695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 6775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(192) @ 6775: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x02
-UVM_INFO qspi_flash_model.sv(226) @ 6775: uvm_test_top.env.flash_model [QSPI_FLASH] Page Program command detected
-UVM_INFO qspi_monitor.sv(41) @ 7095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 7975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 8055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 8935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 9735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 9895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 9975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 10295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 10375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 10535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 10855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 10935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 11095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 11335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 11415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 11735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 11815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 11895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(270) @ 11895: uvm_test_top.env.flash_model [QSPI_FLASH] PAGE PROGRAM: ADDRESS=00001000 DATA=12345678
-[11895] FLASH RECEIVED ADDRESS = 001000 DATA = 12345678
-[11895] FLASH WEL CLEARED, WIP = 1
-UVM_INFO qspi_monitor.sv(62) @ 12095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 12095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(631) @ 12095: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 12095: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 64
-UVM_INFO scoreboard.sv(493) @ 12095: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 12095: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=24 MODE_BITS=0 DATA_BITS=32
-UVM_INFO scoreboard.sv(504) @ 12095: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 12095: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =2
-UVM_INFO scoreboard.sv(550) @ 12095: uvm_test_top.env.scb [QSPI_SCB] actual_address =1000
-UVM_INFO scoreboard.sv(560) @ 12095: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 12095: uvm_test_top.env.scb [QSPI_SCB] actual_data =12345678
-UVM_INFO scoreboard.sv(601) @ 12095: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=02 ADDRESS=00001000 MODE=00 DUMMY=0 DATA=12345678
-UVM_INFO scoreboard.sv(705) @ 12095: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison PASSED
-UVM_INFO apb_driver.sv(52) @ 16175: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 16185: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 16205: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=1 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 16205: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=1 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 16205: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 16205: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 16215: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-started driver
-UVM_INFO apb_driver.sv(52) @ 16225: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-UVM_INFO apb_driver.sv(58) @ 16235: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-UVM_INFO apb_monitor.sv(214) @ 16255: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=5 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 16255: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=5 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 16255: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 16255: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 16265: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-started driver
-UVM_INFO apb_driver.sv(52) @ 16275: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 16285: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 16305: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=3d WRITE=1 WDATA=1 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 16305: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=3d WRITE=1 WDATA=1 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 16305: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 16305: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 16315: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-started driver
-UVM_INFO apb_driver.sv(52) @ 16325: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 16335: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 16355: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 16355: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=1
-UVM_INFO apb_driver.sv(65) @ 16355: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 16355: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 16365: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 16375: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 16385: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 16405: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=1 PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 16405: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=1
-UVM_INFO apb_monitor.sv(295) @ 16405: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=05 ADDRESS=00001000 ADDR_LEN=3 DATA_LEN=1 DATA=0 ENABLE=1
-UVM_INFO scoreboard.sv(415) @ 16405: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=05 ADDRESS=00001000
-UVM_INFO apb_driver.sv(65) @ 16405: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 16405: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 16415: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[16735] QSPI FLASH: CSn LOW
-[16895] FLASH PROGRAM COMPLETE, WIP = 0
-UVM_INFO qspi_monitor.sv(41) @ 16935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 16935: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 17415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 17495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_flash_model.sv(192) @ 17495: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x05
-UVM_INFO qspi_flash_model.sv(389) @ 17495: uvm_test_top.env.flash_model [QSPI_FLASH] Read Status Register command detected
-UVM_INFO qspi_flash_model.sv(397) @ 17495: uvm_test_top.env.flash_model [QSPI_FLASH] FLASH STATUS = 0x00
-UVM_INFO qspi_monitor.sv(41) @ 17975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 18535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzzz
-UVM_INFO qspi_monitor.sv(62) @ 18815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 18815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzzz
-UVM_INFO scoreboard.sv(631) @ 18815: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 18815: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 16
-UVM_INFO scoreboard.sv(493) @ 18815: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 18815: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=24 MODE_BITS=0 DATA_BITS=8
-UVM_INFO scoreboard.sv(504) @ 18815: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 18815: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =5
-UVM_INFO scoreboard.sv(550) @ 18815: uvm_test_top.env.scb [QSPI_SCB] actual_address =0
-UVM_INFO scoreboard.sv(560) @ 18815: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 18815: uvm_test_top.env.scb [QSPI_SCB] actual_data =0
-UVM_INFO scoreboard.sv(601) @ 18815: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=05 ADDRESS=00000000 MODE=00 DUMMY=0 DATA=0
-UVM_INFO scoreboard.sv(677) @ 18815: uvm_test_top.env.scb [QSPI_SCB] Read Status Register = 00
-UVM_INFO scoreboard.sv(705) @ 18815: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison PASSED
-UVM_INFO apb_driver.sv(52) @ 21415: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 21425: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 21465: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4e WRITE=0 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 21465: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4e WRITE=0 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 21465: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 21465: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 21475: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-started driver
-UVM_INFO apb_sequence.sv(444) @ 21475: uvm_test_top.env.apb_agt.seqr@@apb_seq [QSPI_RAL_SEQ] Flash Status = 00, WIP = 0
-UVM_INFO apb_sequence.sv(452) @ 21475: uvm_test_top.env.apb_agt.seqr@@apb_seq [QSPI_RAL_SEQ] First Page Program completed. WIP = 0
-UVM_INFO apb_driver.sv(52) @ 21485: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 21495: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 21515: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 21515: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 21515: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 21515: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 21525: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 21535: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-UVM_INFO apb_driver.sv(58) @ 21545: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-UVM_INFO apb_monitor.sv(214) @ 21565: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=6 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 21565: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=6 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 21565: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 21565: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 21575: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=6
-started driver
-UVM_INFO apb_driver.sv(52) @ 21585: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 21595: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 21615: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 21615: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 21615: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 21615: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 21625: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 21635: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 21645: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 21665: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 21665: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=Z
-UVM_INFO apb_monitor.sv(295) @ 21665: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=06 ADDRESS=00001000 ADDR_LEN=3 DATA_LEN=1 DATA=0 ENABLE=0
-UVM_INFO scoreboard.sv(415) @ 21665: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=06 ADDRESS=00001000
-UVM_INFO apb_driver.sv(65) @ 21665: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 21665: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 21675: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[22015] QSPI FLASH: CSn LOW
-UVM_INFO qspi_monitor.sv(41) @ 22215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 22215: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 22295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 22375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 22455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 22535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 22615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 22695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 22775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(192) @ 22775: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x06
-UVM_INFO qspi_flash_model.sv(205) @ 22775: uvm_test_top.env.flash_model [QSPI_FLASH] Write Enable command detected
-[22775] FLASH WEL = 1
-UVM_INFO qspi_monitor.sv(62) @ 22975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 22975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(631) @ 22975: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 22975: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 8
-UVM_INFO scoreboard.sv(493) @ 22975: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 22975: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=24 MODE_BITS=0 DATA_BITS=0
-UVM_INFO scoreboard.sv(504) @ 22975: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 22975: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =6
-UVM_INFO scoreboard.sv(550) @ 22975: uvm_test_top.env.scb [QSPI_SCB] actual_address =0
-UVM_INFO scoreboard.sv(560) @ 22975: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 22975: uvm_test_top.env.scb [QSPI_SCB] actual_data =0
-UVM_INFO scoreboard.sv(601) @ 22975: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=06 ADDRESS=00000000 MODE=00 DUMMY=0 DATA=0
-UVM_INFO scoreboard.sv(705) @ 22975: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison PASSED
-UVM_INFO apb_driver.sv(52) @ 26675: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-UVM_INFO apb_driver.sv(58) @ 26685: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-UVM_INFO apb_monitor.sv(214) @ 26705: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=a RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26705: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=a RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26705: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26705: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26715: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=a
-started driver
-UVM_INFO apb_driver.sv(52) @ 26725: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-UVM_INFO apb_driver.sv(58) @ 26735: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-UVM_INFO apb_monitor.sv(214) @ 26755: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=2 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26755: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=2 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26755: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26755: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26765: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=2
-started driver
-UVM_INFO apb_driver.sv(52) @ 26775: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-UVM_INFO apb_driver.sv(58) @ 26785: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-UVM_INFO apb_monitor.sv(214) @ 26805: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=c WRITE=1 WDATA=3 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26805: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=c WRITE=1 WDATA=3 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26805: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26805: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26815: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=c, pwdata=3
-started driver
-UVM_INFO apb_driver.sv(52) @ 26825: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=ffff
-UVM_INFO apb_driver.sv(58) @ 26835: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=ffff
-UVM_INFO apb_monitor.sv(214) @ 26855: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=10 WRITE=1 WDATA=ffff RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26855: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=10 WRITE=1 WDATA=ffff RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26855: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26855: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26865: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=10, pwdata=ffff
-started driver
-UVM_INFO apb_driver.sv(52) @ 26875: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-UVM_INFO apb_driver.sv(58) @ 26885: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-UVM_INFO apb_monitor.sv(214) @ 26905: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=3d WRITE=1 WDATA=4 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26905: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=3d WRITE=1 WDATA=4 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26905: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26905: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26915: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=4
-started driver
-UVM_INFO apb_driver.sv(52) @ 26925: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 26935: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 26955: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 26955: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 26955: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 26955: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 26965: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 26975: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=aaaaaaaa
-UVM_INFO apb_driver.sv(58) @ 26985: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=aaaaaaaa
-UVM_INFO apb_monitor.sv(214) @ 27005: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4e WRITE=1 WDATA=aaaaaaaa RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 27005: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4e WRITE=1 WDATA=aaaaaaaa RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 27005: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 27005: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 27015: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4e, pwdata=aaaaaaaa
-started driver
-UVM_INFO apb_driver.sv(52) @ 27025: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 27035: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 27055: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 27055: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=Z
-UVM_INFO apb_monitor.sv(295) @ 27055: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=02 ADDRESS=0000ffff ADDR_LEN=3 DATA_LEN=4 DATA=aaaaaaaa ENABLE=a
-UVM_INFO scoreboard.sv(415) @ 27055: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=02 ADDRESS=0000ffff
-UVM_INFO apb_driver.sv(65) @ 27055: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 27055: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 27065: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[27375] QSPI FLASH: CSn LOW
-UVM_INFO qspi_monitor.sv(41) @ 27575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 27575: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 27655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 27735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 27815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 27895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 27975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 28135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(192) @ 28135: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x02
-UVM_INFO qspi_flash_model.sv(226) @ 28135: uvm_test_top.env.flash_model [QSPI_FLASH] Page Program command detected
-UVM_INFO qspi_monitor.sv(41) @ 28455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 28935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 29015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 29095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 29975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 30055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 30135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 30215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 30295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 30775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 30855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 30935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 31095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 31335: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 31655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 31735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 31895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 31975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32055: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32135: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32215: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32295: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 32775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 32935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 33015: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 33095: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 33175: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 33255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_flash_model.sv(270) @ 33255: uvm_test_top.env.flash_model [QSPI_FLASH] PAGE PROGRAM: ADDRESS=0000ffff DATA=12345678
-[33255] FLASH RECEIVED ADDRESS = 00ffff DATA = 12345678
-[33255] FLASH WEL CLEARED, WIP = 1
-UVM_INFO qspi_monitor.sv(62) @ 33455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 33455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(631) @ 33455: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 33455: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 64
-UVM_INFO scoreboard.sv(493) @ 33455: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 33455: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=24 MODE_BITS=0 DATA_BITS=32
-UVM_INFO scoreboard.sv(504) @ 33455: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 33455: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =2
-UVM_INFO scoreboard.sv(550) @ 33455: uvm_test_top.env.scb [QSPI_SCB] actual_address =ffff
-UVM_INFO scoreboard.sv(560) @ 33455: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 33455: uvm_test_top.env.scb [QSPI_SCB] actual_data =12345678
-UVM_INFO scoreboard.sv(601) @ 33455: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=02 ADDRESS=0000ffff MODE=00 DUMMY=0 DATA=12345678
-UVM_ERROR scoreboard.sv(687) @ 33455: uvm_test_top.env.scb [QSPI_SCB] Page Program mismatch
-UVM_ERROR scoreboard.sv(688) @ 33455: uvm_test_top.env.scb [QSPI_SCB] DATA mismatch: Expected=aaaaaaaa Actual=12345678
-UVM_ERROR scoreboard.sv(701) @ 33455: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison FAILED
-UVM_INFO apb_driver.sv(52) @ 37565: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 37575: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 37595: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=0 WRITE=1 WDATA=1 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 37595: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=0 WRITE=1 WDATA=1 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 37595: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 37595: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 37605: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=0, pwdata=1
-started driver
-UVM_INFO apb_driver.sv(52) @ 37615: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-UVM_INFO apb_driver.sv(58) @ 37625: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-UVM_INFO apb_monitor.sv(214) @ 37645: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4 WRITE=1 WDATA=5 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 37645: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4 WRITE=1 WDATA=5 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 37645: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 37645: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 37655: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=4, pwdata=5
-started driver
-UVM_INFO apb_driver.sv(52) @ 37665: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 37675: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 37695: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=3d WRITE=1 WDATA=1 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 37695: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=3d WRITE=1 WDATA=1 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 37695: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 37695: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 37705: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=3d, pwdata=1
-started driver
-UVM_INFO apb_driver.sv(52) @ 37715: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 37725: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 37745: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=46 WRITE=1 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 37745: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=46 WRITE=1 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 37745: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 37745: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 37755: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=46, pwdata=0
-started driver
-UVM_INFO apb_driver.sv(52) @ 37765: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_driver.sv(58) @ 37775: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-UVM_INFO apb_monitor.sv(214) @ 37795: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=6e WRITE=1 WDATA=1 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 37795: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=6e WRITE=1 WDATA=1 RDATA=Z
-UVM_INFO apb_monitor.sv(295) @ 37795: uvm_test_top.env.apb_agt.mon [APB_MONITOR] QSPI INDIRECT: OPCODE=05 ADDRESS=0000ffff ADDR_LEN=3 DATA_LEN=1 DATA=0 ENABLE=1
-UVM_INFO scoreboard.sv(415) @ 37795: uvm_test_top.env.scb [QSPI_SCB] Expected INDIRECT transaction queued: OPCODE=05 ADDRESS=0000ffff
-UVM_INFO apb_driver.sv(65) @ 37795: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 37795: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 37805: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=1, paddr=6e, pwdata=1
-started driver
-[38175] QSPI FLASH: CSn LOW
-[38255] FLASH PROGRAM COMPLETE, WIP = 0
-UVM_INFO qspi_monitor.sv(41) @ 38375: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO scoreboard.sv(622) @ 38375: uvm_test_top.env.scb [SCB] Recieved 1st trsnafer IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38455: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38535: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38615: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38695: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38775: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_monitor.sv(41) @ 38855: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz0
-UVM_INFO qspi_monitor.sv(41) @ 38935: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzz1
-UVM_INFO qspi_flash_model.sv(192) @ 38935: uvm_test_top.env.flash_model [QSPI_FLASH] Received OPCODE = 0x05
-UVM_INFO qspi_flash_model.sv(389) @ 38935: uvm_test_top.env.flash_model [QSPI_FLASH] Read Status Register command detected
-UVM_INFO qspi_flash_model.sv(397) @ 38935: uvm_test_top.env.flash_model [QSPI_FLASH] FLASH STATUS = 0x00
-UVM_INFO qspi_monitor.sv(41) @ 39415: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39495: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39575: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39655: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39735: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39815: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39895: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=0000
-UVM_INFO qspi_monitor.sv(41) @ 39975: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=1 CPOL=0 CPHA=0 CSN=0 IO[3:0]=zzzz
-UVM_INFO qspi_monitor.sv(62) @ 40255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] CSn HIGH sample published
-UVM_INFO qspi_monitor.sv(63) @ 40255: uvm_test_top.env.qspi_agt.mon [QSPI_MONITOR] SCLK=0 CPOL=0 CPHA=0 CSN=1 IO[3:0]=zzzz
-UVM_INFO scoreboard.sv(631) @ 40255: uvm_test_top.env.scb [SCB] Csn is deasserted
-UVM_INFO scoreboard.sv(638) @ 40255: uvm_test_top.env.scb [QSPI_SCB] Collected QSPI samples = 16
-UVM_INFO scoreboard.sv(493) @ 40255: uvm_test_top.env.scb [QSPI_SCB] LINE_WIDTH=00 OPCODE_LANES=1 ADDRESS_LANES=1 MODE_LANES=1 DATA_LANES=1
-UVM_INFO scoreboard.sv(500) @ 40255: uvm_test_top.env.scb [QSPI_SCB] PHASE BITS: OPCODE_BITS=8 ADDRESS_BITS=24 MODE_BITS=0 DATA_BITS=8
-UVM_INFO scoreboard.sv(504) @ 40255: uvm_test_top.env.scb [QSPI_SCB] OPCODE_CYCLE = 8 
-UVM_INFO scoreboard.sv(540) @ 40255: uvm_test_top.env.scb [QSPI_SCB] actual_opcode =5
-UVM_INFO scoreboard.sv(550) @ 40255: uvm_test_top.env.scb [QSPI_SCB] actual_address =0
-UVM_INFO scoreboard.sv(560) @ 40255: uvm_test_top.env.scb [QSPI_SCB] actual_mode =0
-UVM_INFO scoreboard.sv(590) @ 40255: uvm_test_top.env.scb [QSPI_SCB] actual_data =0
-UVM_INFO scoreboard.sv(601) @ 40255: uvm_test_top.env.scb [QSPI_SCB] ACTUAL TRANSACTION: OPCODE=05 ADDRESS=00000000 MODE=00 DUMMY=0 DATA=0
-UVM_INFO scoreboard.sv(677) @ 40255: uvm_test_top.env.scb [QSPI_SCB] Read Status Register = 00
-UVM_INFO scoreboard.sv(705) @ 40255: uvm_test_top.env.scb [QSPI_SCB] QSPI comparison PASSED
-UVM_INFO apb_driver.sv(52) @ 42805: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-UVM_INFO apb_driver.sv(58) @ 42815: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-UVM_INFO apb_monitor.sv(214) @ 42855: uvm_test_top.env.apb_agt.mon [APB_MONITOR] ADDR=4e WRITE=0 WDATA=0 RDATA=Z PSLVERR=0
-UVM_INFO scoreboard.sv(403) @ 42855: uvm_test_top.env.scb [QSPI_SCB] APB transaction received: ADDR=4e WRITE=0 WDATA=0 RDATA=Z
-UVM_INFO apb_driver.sv(65) @ 42855: uvm_test_top.env.apb_agt.drv [DRV]  received pready = 1
-UVM_INFO apb_driver.sv(77) @ 42855: uvm_test_top.env.apb_agt.drv [DRV] no pslverr
-UVM_INFO apb_driver.sv(88) @ 42865: uvm_test_top.env.apb_agt.drv [DRV] Driving APB: pwrite=0, paddr=4e, pwdata=0
-started driver
-UVM_INFO apb_sequence.sv(503) @ 42865: uvm_test_top.env.apb_agt.seqr@@apb_seq [QSPI_RAL_SEQ] Flash Status = 00, WIP = 0
-UVM_INFO apb_sequence.sv(511) @ 42865: uvm_test_top.env.apb_agt.seqr@@apb_seq [QSPI_RAL_SEQ] Second Page Program completed. WIP = 0
-UVM_INFO virtual_sequence.sv(26) @ 42865: uvm_test_top.env.v_seqr@@v_seq [VSEQ] QSPI virtual sequence completed
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 42865: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO subscriber.sv(142) @ 42865: uvm_test_top.env.s [COVERAGE] APB Coverage  = 50.59%
-UVM_INFO subscriber.sv(143) @ 42865: uvm_test_top.env.s [COVERAGE] AHB Coverage  = 0.00%
-UVM_INFO subscriber.sv(144) @ 42865: uvm_test_top.env.s [COVERAGE] QSPI Coverage = 75.00%
-UVM_INFO scoreboard.sv(762) @ 42865: uvm_test_top.env.scb [QSPI_SCB] APB Transactions       = 37
-UVM_INFO scoreboard.sv(763) @ 42865: uvm_test_top.env.scb [QSPI_SCB] AHB Transactions       = 0
-UVM_INFO scoreboard.sv(764) @ 42865: uvm_test_top.env.scb [QSPI_SCB] QSPI Transactions      = 6
-UVM_INFO scoreboard.sv(765) @ 42865: uvm_test_top.env.scb [QSPI_SCB] Passed Comparisons     = 5
-UVM_INFO scoreboard.sv(766) @ 42865: uvm_test_top.env.scb [QSPI_SCB] Failed Comparisons     = 1
-UVM_INFO scoreboard.sv(767) @ 42865: uvm_test_top.env.scb [QSPI_SCB] Pending Indirect Queue = 0
-UVM_INFO scoreboard.sv(768) @ 42865: uvm_test_top.env.scb [QSPI_SCB] Pending XIP Queue      = 0
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 42865: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO ahb_monitor.sv(85) @ 63: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] ADDR=1000 TRANS=10 WRITE=0
+UVM_INFO scoreboard.sv(514) @ 63: uvm_test_top.env.scb [QSPI_SCB] AHB transaction received: ADDR=1000 WRITE=0
+UVM_INFO ahb_monitor.sv(113) @ 63: uvm_test_top.env.ahb_agt.mon [AHB_MONITOR] XIP REQUEST: OPCODE=eb ADDRESS=00001000 ADDR_LEN=3 MODE=ff DUMMY=4 DATA_LEN=4
+UVM_INFO scoreboard.sv(526) @ 63: uvm_test_top.env.scb [QSPI_SCB] Expected XIP transaction queued: OPCODE=eb ADDRESS=00001000
+UVM_INFO ahb_driver.sv(65) @ 63: uvm_test_top.env.ahb_agt.drv [AHB_DRV] Read completed: addr=00001000 data=00000000
+UVM_INFO virtual_sequence.sv(26) @ 63: uvm_test_top.env.v_seqr@@v_seq [VSEQ] QSPI virtual sequence completed
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 63: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO subscriber.sv(142) @ 63: uvm_test_top.env.s [COVERAGE] APB Coverage  = 0.00%
+UVM_INFO subscriber.sv(143) @ 63: uvm_test_top.env.s [COVERAGE] AHB Coverage  = 35.00%
+UVM_INFO subscriber.sv(144) @ 63: uvm_test_top.env.s [COVERAGE] QSPI Coverage = 16.67%
+UVM_INFO scoreboard.sv(814) @ 63: uvm_test_top.env.scb [QSPI_SCB] APB Transactions       = 0
+UVM_INFO scoreboard.sv(815) @ 63: uvm_test_top.env.scb [QSPI_SCB] AHB Transactions       = 1
+UVM_INFO scoreboard.sv(816) @ 63: uvm_test_top.env.scb [QSPI_SCB] QSPI Transactions      = 0
+UVM_INFO scoreboard.sv(817) @ 63: uvm_test_top.env.scb [QSPI_SCB] Passed Comparisons     = 0
+UVM_INFO scoreboard.sv(818) @ 63: uvm_test_top.env.scb [QSPI_SCB] Failed Comparisons     = 0
+UVM_INFO scoreboard.sv(819) @ 63: uvm_test_top.env.scb [QSPI_SCB] Pending Indirect Queue = 0
+UVM_INFO scoreboard.sv(820) @ 63: uvm_test_top.env.scb [QSPI_SCB] Pending XIP Queue      = 1
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 63: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -1177,33 +565,30 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(894) @ 42865: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(894) @ 63: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  571
+UVM_INFO :   23
 UVM_WARNING :    0
-UVM_ERROR :    3
+UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
-[APB_MONITOR]    43
+[AHB_DRV]     1
+[AHB_MONITOR]     2
 [COVERAGE]     3
-[DRV]   185
-[QSPI_FLASH]    16
-[QSPI_MONITOR]   190
-[QSPI_RAL_SEQ]     5
-[QSPI_SCB]   114
+[QSPI_MONITOR]     2
+[QSPI_SCB]     9
 [RNTST]     1
-[SCB]    12
 [TEST_DONE]     1
 [UVM/RELNOTES]     1
 [UVM/REPORT/CATCHER]     1
 [VSEQ]     2
 
 $finish called from file "/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time                42865
+$finish at simulation time                   63
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 42865
-CPU Time:      0.920 seconds;       Data structure size:   0.7Mb
-Mon Dec 14 17:08:33 2026
-CPU time: 18.479 seconds to compile + .525 seconds to elab + .976 seconds to link + .980 seconds in simulation
+Time: 63
+CPU Time:      0.810 seconds;       Data structure size:   0.7Mb
+Tue Dec 22 14:37:07 2026
+CPU time: 16.925 seconds to compile + .499 seconds to elab + .928 seconds to link + .908 seconds in simulation

@@ -1,6 +1,6 @@
 psSimBaseName                      	simv
 psLogFileName                      	fell.log
-pDaiDir                            	/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/qspi_flash_controller_uvm/qspi-flash-controller-uvm/simv.daidir
+pDaiDir                            	/fetools/work_area/frontend/Batch_10/PrathikshaPoojary/verification/flash_qspi_1/qspi-flash-controller-uvm/simv.daidir
 destPath                           	csrc/
 fSharedMaster                      	0
 fHsimPCSharedLibSpecified          	0
