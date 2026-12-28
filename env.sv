@@ -80,6 +80,8 @@ class qspi_env extends uvm_env;
 		ahb_agt.mon.ap_qspi.connect(scb.ap_imp_ahb_qspi);
       
       	flash_model.ap_read_data.connect(scb.ap_imp_read_data);
+        apb_agt.mon.ap_qspi.connect(flash_model.ap_qspi);
+		ahb_agt.mon.ap_qspi.connect(flash_model.ap_qspi);
 
 		reg_model.default_map.set_auto_predict(0);
 
