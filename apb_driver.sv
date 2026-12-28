@@ -31,7 +31,7 @@ class apb_driver extends uvm_driver #(apb_seq_item);
         vif.drv_cb_apb.pwdata  <= '0;
 
         forever begin
-		$display("started driver");
+		//$display("started driver");
             seq_item_port.get_next_item(tr);
             drive_transfer(tr);
             seq_item_port.item_done();
@@ -48,8 +48,6 @@ class apb_driver extends uvm_driver #(apb_seq_item);
         vif.drv_cb_apb.pwrite  <= tr.pwrite;
         vif.drv_cb_apb.paddr   <= tr.paddr;
         vif.drv_cb_apb.pwdata  <= tr.pwdata;
-
-	`uvm_info("DRV",$sformatf("Driving APB: pwrite=%0d, paddr=%0h, pwdata=%0h",tr.pwrite, tr.paddr,tr.pwdata), UVM_LOW)
 		
 	// access phase
         @(vif.drv_cb_apb);
@@ -89,4 +87,3 @@ class apb_driver extends uvm_driver #(apb_seq_item);
     endtask
 
 endclass
-
