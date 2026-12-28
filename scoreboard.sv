@@ -1,9 +1,3 @@
-        `uvm_info("QSPI_SCB", $sformatf("Pending XIP Queue      = %0d", xip_queue.size()), UVM_LOW)
-  endfunction
-
-endclass
-*/
-
 `uvm_analysis_imp_decl(_apb)
 `uvm_analysis_imp_decl(_ahb)
 `uvm_analysis_imp_decl(_apb_qspi)
